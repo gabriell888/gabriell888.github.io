@@ -7,10 +7,9 @@
   <meta name="description" content="Gabriel Neo is an electrical engineering student at NUS in Singapore. Selected work in semiconductor packaging, power systems and equity research.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://gabriell888.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="surface.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=about">
   <script src="main.js" defer></script>
 </head>
 <body id="top">
@@ -19,29 +18,24 @@
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-    
   </svg>
   <header class="bar wrap">
-    <a class="brand" href="#top" aria-label="Gabriel Neo home"><img width="47" height="29" src="favicon.svg" alt=""></a>
+    <div class="where mono"><span class="point"></span>Singapore <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></div>
     <nav aria-label="Main navigation">
+      <a href="#about">About</a>
       <a href="#work">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#about">About</a>
       <a class="nav-end" href="mailto:gabby@u.nus.edu">Contact <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </nav>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="name">
-      <div class="intro">
-        <div class="where mono"><span class="point"></span>Singapore <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></div>
-        <h1 id="name">Gabriel Neo<span>.</span></h1>
-        <p>I study electrical engineering at the <strong>National University of Singapore</strong>. I model heat flow in chips and research the companies behind them.</p>
-        <div class="actions">
-          <a href="#work" class="button">View projects <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="read" href="https://gabbyssandbox.substack.com/">Read my writing <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-        </div>
+    <section id="about" class="wrap block split" aria-labelledby="about-title">
+      <h1 id="about-title">About me</h1>
+      <div class="bio">
+        <p>I’m Gabriel Neo, an electrical engineering undergraduate at NUS. I serve on the general committee of the IEEE NUS Student Branch.</p>
+        <p>I like following a component from an engineering drawing to the companies that make and sell it. Recently, that’s taken me from chip packaging to the market for bonding equipment.</p>
+        <a class="read" href="https://gabbyssandbox.substack.com/">Read my research on Substack <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
-      <div class="visual" aria-hidden="true"><canvas id="surface" width="1240" height="860"></canvas></div>
     </section>
 
     <section id="work" class="wrap block" aria-labelledby="projects-heading">
@@ -133,14 +127,6 @@
           <div class="row"><h3>Singapore Armed Forces</h3><span class="mono">Jan 2024 – Nov 2025</span></div>
           <h4>Combat Medic · National Service</h4>
         </article>
-      </div>
-    </section>
-    <section id="about" class="wrap block split" aria-labelledby="about-title">
-      <h2 id="about-title">About me</h2>
-      <div class="bio">
-        <p>I’m Gabriel, an electrical engineering undergraduate at NUS. I’m part of the Special Programme in Undergraduate Research and serve on the IEEE NUS Student Branch general committee.</p>
-        <p>I wrote about economics for the student newsletter at Raffles Institution. These days I like following a component from an engineering drawing to the companies that make and sell it. Recently, that’s taken me from chip packaging to the market for bonding equipment.</p>
-        <a class="read" href="https://gabbyssandbox.substack.com/">Read my research on Substack <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </section>
   </main>
