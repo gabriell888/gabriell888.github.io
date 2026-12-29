@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Neo — Electrical Engineering &amp; Equity Research</title>
+  <meta name="description" content="Gabriel Neo is an electrical engineering student at NUS in Singapore. Selected work in semiconductor packaging, power systems and equity research.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://gabriell888.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="surface.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    
+  </svg>
+  <header class="bar wrap">
+    <a class="brand" href="#top" aria-label="Gabriel Neo home"><img width="47" height="29" src="favicon.svg" alt=""></a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a class="nav-end" href="mailto:gabby@u.nus.edu">Contact <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <div class="where mono"><span class="point"></span>Singapore <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></div>
+        <h1 id="name">Gabriel Neo<span>.</span></h1>
+        <p>I study electrical engineering at the <strong>National University of Singapore</strong>. I model heat flow in chips and research the companies behind them.</p>
+        <div class="actions">
+          <a href="#work" class="button">View projects <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="read" href="https://gabbyssandbox.substack.com/">Read my writing <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true"><canvas id="surface" width="1240" height="860"></canvas></div>
+    </section>
+
+    <section id="work" class="wrap block" aria-labelledby="projects-heading">
+      <div class="shead">
+        <h2 id="projects-heading">Selected projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="engineering" aria-pressed="false">Engineering</button>
+          <button data-filter="finance" aria-pressed="false">Finance</button>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card" data-kind="engineering" id="hbm">
+          <a href="#hbm-story" class="open">
+            <div class="art"><img src="art/hbm.svg" alt="" width="720" height="380"></div>
+            <div class="meta mono">Engineering <span>/</span> Ansys</div>
+            <h3>Cooling stacked memory <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <p>Cooling memory can raise the temperature of the interface beside it. We modelled both heat paths.</p>
+          </a>
+          <div class="story" id="hbm-story">
+            <h4>EPTC Student Innovation Challenge · 2026</h4>
+            <p>High-bandwidth memory (HBM) stacks DRAM dies on top of each other. Heat from the lower dies has to travel through the layers above. The nearby physical layer interface, or PHY, has a separate path to the same cooler.</p>
+            <p>Four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We represented a 12-die package as 45 solid regions and compared five ways of distributing thermal interface materials under a 30 W heat load.</p>
+            <h4>What the simulation showed</h4>
+            <p>One configuration lowered peak temperatures across the 12 dies by <strong>3.31–4.19 °C</strong> relative to our baseline, but raised the PHY hotspot by <strong>2.12 °C</strong>. Looking at the memory alone would have missed that cost.</p>
+            <p>We also tested how sensitive the result was to mesh refinement and thermal contact conductance. These are simulation results. A physical prototype would be needed to confirm them.</p>
+          </div>
+        </article>
+        <article class="card" data-kind="finance" id="munters">
+          <a href="#munters-story" class="open">
+            <div class="art"><img src="art/munters.svg" alt="" width="720" height="380"></div>
+            <div class="meta mono">Finance <span>/</span> Equity research</div>
+            <h3>Valuing Munters <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <p>How much of a data centre cooling supplier’s growth can last once it delivers its existing orders?</p>
+          </a>
+          <div class="story" id="munters-story">
+            <h4>Temasek-NUS Investment Challenge · August 2026</h4>
+            <p>For a stock pitch on the Swedish cooling supplier Munters, I wanted to understand what would happen once the company had filled its order backlog. My thesis was that repeat orders could sustain growth in its data centre business beyond 2027.</p>
+            <p>I compared patent filings with US construction spending and procurement job postings at Google and Microsoft. Each offered a different clue about which cooling systems customers might buy next.</p>
+            <h4>Testing the valuation</h4>
+            <p>I built an 11-tab Excel model linking segment forecasts, debt and free cash flow. I valued each division separately, then cross-checked the result with a discounted cash flow model.</p>
+            <p>In <strong>300,000 Monte Carlo trials</strong>, I varied the data centre division’s margin and exit multiple. With all other inputs fixed, the middle 90% of estimates fell between SEK 277 and SEK 374 per share. That range reflects just those two assumptions in the competition model.</p>
+          </div>
+        </article>
+        <article class="card" data-kind="engineering" id="solar">
+          <a href="#solar-story" class="open">
+            <div class="art"><img src="art/solar.svg" alt="" width="720" height="380" loading="lazy"></div>
+            <div class="meta mono">Engineering <span>/</span> Power systems</div>
+            <h3>Solar lighting for Crane Flat <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <p>A 12 V lighting design for a Yosemite campsite, with separate controls for paths and bathrooms.</p>
+          </a>
+          <div class="story" id="solar-story">
+            <h4>NUS design project · 2026</h4>
+            <p>At a campsite, a path needs to stay visible after dark. A bathroom only needs light when someone is using it. Our team used that distinction to plan a solar lighting system for Crane Flat in Yosemite.</p>
+            <h4>Designing for a night on battery power</h4>
+            <p>Eight 2 W path lights draw <strong>16 W at full brightness</strong>. We specified three brightness settings and a light sensor so we could reduce overnight consumption while keeping the path illuminated.</p>
+            <p>The four bathroom lights use motion sensors. Both circuits run on a 12 V supply, with a 12.8 V, 100 Ah lithium iron phosphate battery for storage.</p>
+          </div>
+        </article>
+        <article class="card" data-kind="finance" id="equities">
+          <a href="#equities-story" class="open">
+            <div class="art"><img src="art/equities.svg" alt="" width="720" height="380" loading="lazy"></div>
+            <div class="meta mono">Finance <span>/</span> Python</div>
+            <h3>US equity dashboard <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <p>A way to compare narrower investment themes across 500 liquid US stocks.</p>
+          </a>
+          <div class="story" id="equities-story">
+            <h4>Independent project · 2026</h4>
+            <p>Two companies can sit in the same sector and sell to completely different customers. I wanted to track groups of stocks that shared a more specific source of demand.</p>
+            <h4>From companies to comparable baskets</h4>
+            <p>I built a Python pipeline that uses a language model to group <strong>500 liquid US equities</strong> into thematic baskets. The dashboard gives each basket the same starting value, so differences in share prices don’t obscure relative returns.</p>
+            <p>I use the dashboard to identify groups worth researching. A shared price move is a starting point for checking filings and earnings calls.</p>
+            <a class="read" href="https://github.com/Nephron3/Trading-Dashboard">View on GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap block split" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="jobs">
+        <article>
+          <div class="row"><h3>Zenitant Education</h3><span class="mono">Apr – Jul 2026</span></div>
+          <h4>Programme Coordination &amp; Digital Solutions Intern</h4>
+          <p>I built a tool to turn school documents into trainer schedules and payroll records for more than 3,000 Code for Fun sessions a year. I used the Gemini API to extract the details and fuzzy matching to reconcile different spellings of trainers’ names.</p>
+          <p>I also built an automated check for classes without a trainer and helped develop the portal where trainers view their schedules.</p>
+        </article>
+        <article>
+          <div class="row"><h3>Singapore Armed Forces</h3><span class="mono">Jan 2024 – Nov 2025</span></div>
+          <h4>Combat Medic · National Service</h4>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="wrap block split" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <div class="bio">
+        <p>I’m Gabriel, an electrical engineering undergraduate at NUS. I’m part of the Special Programme in Undergraduate Research and serve on the IEEE NUS Student Branch general committee.</p>
+        <p>I wrote about economics for the student newsletter at Raffles Institution. These days I like following a component from an engineering drawing to the companies that make and sell it. Recently, that’s taken me from chip packaging to the market for bonding equipment.</p>
+        <a class="read" href="https://gabbyssandbox.substack.com/">Read my research on Substack <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap block" id="contact">
+    <h2>Get in touch</h2>
+    <div class="socials">
+      <a class="read" href="mailto:gabby@u.nus.edu">gabby@u.nus.edu <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="read" href="https://gabbyssandbox.substack.com/">Substack <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+    <div class="bottom"><span>© Gabriel Neo</span><a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+  </footer>
+  <dialog aria-labelledby="story-title">
+    <div class="sheet">
+      <div class="row"><div class="meta mono"></div><button class="cancel" aria-label="Close project"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+      <h2 id="story-title"></h2>
+      <div class="picture"></div><div class="copy"></div>
+    </div>
+  </dialog>
+</body>
+</html>
