@@ -50,6 +50,8 @@ h1,h2{font-size:clamp(32px,3.1vw,42px);line-height:1.22;letter-spacing:-.049em;f
 .project+.project{border-top:1px solid var(--rule);margin-top:56px;padding-top:56px}
 .project h3{text-wrap:balance}
 #solar-title span{display:block;margin-top:9px;color:var(--copy);font-size:1.0625rem;font-weight:560;line-height:1.45;letter-spacing:-.015em;text-wrap:balance}
+#solar-prototype{min-width:0}
+#solar-prototype video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:var(--tint)}
 .challenge{font-size:1.0625rem;color:var(--copy);letter-spacing:-.015em;margin-top:12px;line-height:1.55;text-wrap:pretty}
 #hbm header{grid-area:1/1/3/2}
 #hbm figure{grid-area:3/1;width:min(100%,260px)}

@@ -10,7 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
   <script src="main.js?v=theme"></script>
-  <link rel="stylesheet" href="style.css?v=solar">
+  <link rel="stylesheet" href="style.css?v=prototype">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -86,9 +86,20 @@
           <div class="meta mono">NUS EE1111A <span>/</span> 2026</div>
           <h3 id="solar-title">Solar PV Smart Lighting System <span>(w DC-DC Converter &amp; Arduino microcontroller)</span></h3>
         </header>
-        <div class="story" id="solar-story">
+        <div class="story" id="solar-intro">
           <p>Our team designed off-grid lighting for Crane Flat Campground in Yosemite. We wanted campers to see the paths to the bathrooms at night while keeping light out of nearby tents.</p>
           <p>We built a scaled-down prototype with an Arduino and a DC-DC converter. For the proposed full-scale system, we specified an ESP32-C3, a 12&nbsp;V buck-boost converter for the LEDs and a 5&nbsp;V buck converter for the control electronics.</p>
+        </div>
+        <figure id="solar-prototype">
+          <video controls muted playsinline preload="none" width="1280" height="720"
+                 src="art/solar-prototype.mp4" poster="art/solar-prototype.webp"
+                 aria-labelledby="prototype-caption"
+                 aria-description="A phone torch shines on the sensor and the path lights switch off. The LEDs light up again when the torch moves away. The Arduino serial monitor shows the sensor readings.">
+            Your browser does not support this video.
+          </video>
+          <figcaption id="prototype-caption">Short video of our working prototype</figcaption>
+        </figure>
+        <div class="story" id="solar-story">
           <h4>How much light does a path need?</h4>
           <p>We modelled two 10-metre paths with four staggered LEDs each. At a 20% duty cycle, our model predicted <strong>3.24&nbsp;lux</strong> on average with no ambient light. That exceeded our 2&nbsp;lux target, so we capped the duty cycle at 20%.</p>
           <p>As daylight increases, the controller uses pulse-width modulation (PWM) to dim the path lights, switching them off at 20&nbsp;lux. Motion sensors switch the four bathroom lights on when someone enters and off 10 minutes after the last movement.</p>
