@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Neo — Electrical Engineering</title>
-  <meta name="description" content="Gabriel Neo is an electrical engineering student at NUS in Singapore. His work on cooling high-bandwidth memory was selected for the IEEE EPTC 2026 Poster Showcase.">
+  <meta name="description" content="Gabriel Neo is an electrical engineering undergraduate at NUS interested in semiconductor technology and advanced packaging. Explore his work on high-bandwidth memory, solar lighting and data centre cooling.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://gabriell888.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
   <script src="main.js?v=theme"></script>
-  <link rel="stylesheet" href="style.css?v=theme">
+  <link rel="stylesheet" href="style.css?v=munters">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   </svg>
   <header class="bar wrap">
     <div class="where mono"><span class="point"></span>Singapore <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></div>
@@ -35,8 +36,7 @@
     <section id="about" class="wrap block split" aria-labelledby="about-title">
       <h1 id="about-title">About me</h1>
       <div class="bio">
-        <p>I’m Gabriel Neo, an electrical engineering undergraduate at NUS. I serve on the general committee of the IEEE NUS Student Branch.</p>
-        <p>I’m interested in how design choices affect heat and power use. In one simulation, my team found that cooling a memory stack could make the interface next to it run hotter.</p>
+        <p>I’m Gabriel Neo, an electrical engineering undergraduate at NUS. I’m interested in semiconductor technology, especially advanced packaging. One question I keep coming back to is how to move more data between a processor and its memory while using less energy per bit.</p>
       </div>
     </section>
 
@@ -75,7 +75,7 @@
           <p>Swapping the pads cooled the PHY but made the hottest memory die warmer than baseline. Measuring only the memory temperature would have missed that trade-off.</p>
           <p>We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
           <a class="report-link" href="reports/eptc-2026-hbm.pdf" download>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
             Download the full report
           </a>
         </div>
@@ -115,11 +115,21 @@
           <h3 id="munters-title">Temasek-NUS Investment Challenge</h3>
         </header>
         <div class="story" id="munters-story">
-          <p>For a stock pitch on the Swedish cooling supplier Munters, I wanted to understand what would happen once the company had filled its order backlog. My thesis was that repeat orders could sustain growth in its data centre business beyond 2027.</p>
-          <p>I compared patent filings with US construction spending and procurement job postings at Google and Microsoft. Each offered a different clue about which cooling systems customers might buy next.</p>
-          <h4>Testing the valuation</h4>
-          <p>I built an 11-tab Excel model linking segment forecasts, debt and free cash flow. I valued each division separately, then cross-checked the result with a discounted cash flow model.</p>
-          <p>In <strong>300,000 Monte Carlo trials</strong>, I varied the data centre division’s margin and exit multiple. With all other inputs fixed, the middle 90% of estimates fell between SEK 277 and SEK 374 per share. That range reflects just those two assumptions in the competition model.</p>
+          <p>My stock pitch focused on Munters, a Swedish supplier of data centre cooling equipment. Its data centre division had SEK&nbsp;19.2 billion in orders to fill. Could it keep growing after those orders shipped?</p>
+          <p>I compared six US contracts that Munters had won. Four covered a single type of equipment and one covered two. The sixth bundled chillers, air handlers and coolant distribution units with on-site commissioning. I argued that supplying more of the cooling system at each site could sustain sales growth beyond 2027.</p>
+          <h4>From revenue to megawatts</h4>
+          <p>I built a five-year Excel model and valued the data centre business separately from Munters’ other two divisions. To check whether my 2030 sales forecast was realistic, I worked out how much data centre capacity Munters would need to cool.</p>
+          <p>At an assumed SEK&nbsp;15 million in equipment sales per megawatt, my forecast of SEK&nbsp;14.4 billion in sales translated to <strong>about 960&nbsp;MW</strong>. That was 4.8% of the 20&nbsp;GW of new data centre capacity JLL expected the world to add each year through 2030.</p>
+          <div class="downloads">
+            <a class="report-link" href="reports/munters-report.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+              Download report (PDF)
+            </a>
+            <a class="report-link model-link" href="reports/munters-financial-model.xlsx" download>
+              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+              Download model (Excel)
+            </a>
+          </div>
         </div>
       </article>
     </section>
