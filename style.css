@@ -19,8 +19,8 @@ h1,h2,h3,h4,p,figure{margin:0}
 a{color:inherit;text-decoration:none;transition:background .18s,color .18s,border-color .18s}
 :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 ::selection{color:#001a60;background:#cfdeff}
-.skip{position:fixed;top:-80px;left:14px;z-index:3;padding:9px 16px;background:var(--paper)}
-.skip:focus{top:15px}
+.skip{position:fixed;top:15px;left:14px;z-index:3;padding:9px 16px;background:var(--paper)}
+.skip:not(:focus){clip-path:inset(50%)}
 .icons{position:absolute;width:0;height:0}
 .icon{width:1.13em;height:1.13em;fill:none;stroke:currentColor;stroke-width:1.9;flex-shrink:0;transition:transform .22s}
 .wrap{width:min(1152px,87%);margin-inline:auto}
@@ -49,6 +49,7 @@ h1,h2{font-size:clamp(32px,3.1vw,42px);line-height:1.22;letter-spacing:-.049em;f
 .project{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;row-gap:26px;align-items:start}
 .project+.project{border-top:1px solid var(--rule);margin-top:56px;padding-top:56px}
 .project h3{text-wrap:balance}
+#solar-title span{display:block;margin-top:9px;color:var(--copy);font-size:1.0625rem;font-weight:560;line-height:1.45;letter-spacing:-.015em;text-wrap:balance}
 .challenge{font-size:1.0625rem;color:var(--copy);letter-spacing:-.015em;margin-top:12px;line-height:1.55;text-wrap:pretty}
 #hbm header{grid-area:1/1/3/2}
 #hbm figure{grid-area:3/1;width:min(100%,260px)}
