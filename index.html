@@ -9,23 +9,22 @@
   <link rel="canonical" href="https://gabriell888.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=eptc26">
-  <script src="main.js?v=engineering" defer></script>
+  <link rel="stylesheet" href="style.css?v=scroll1">
+  <script src="main.js?v=scroll1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
   </svg>
   <header class="bar wrap">
     <div class="where mono"><span class="point"></span>Singapore <span aria-hidden="true">/</span> <span id="clock">UTC+8</span></div>
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
-      <a href="#work">Projects</a>
+      <a href="#work"><span class="nav-long">Engineering </span>Projects</a>
       <a href="#experience">Experience</a>
-      <a class="nav-end" href="mailto:gabby@u.nus.edu">Contact <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="nav-long" href="#other-projects">Other Projects</a>
+      <a class="nav-end" href="#contact">Contact</a>
     </nav>
   </header>
   <main id="main">
@@ -37,53 +36,52 @@
       </div>
     </section>
 
-    <section id="work" class="wrap block" aria-labelledby="projects-heading">
+    <section id="work" class="wrap block projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Engineering Projects</h2>
-      <div class="cards">
-        <article class="card" id="hbm">
-          <a href="#hbm-story" class="open">
-            <div class="picture art"><img src="art/hbm.svg" alt="" width="720" height="380"></div>
-            <div class="meta mono">EPTC 2026 <span>/</span> Poster&nbsp;Showcase</div>
-            <h3>Cooling the HBM stack <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
-            <p>Our NUS team earned a poster invitation in a field of 60+ teams worldwide. The challenge was open to undergraduates, master’s and PhD students.</p>
+      <article class="project" id="hbm" aria-labelledby="hbm-title">
+        <div class="story" id="hbm-story">
+          <div class="meta mono">EPTC 2026 <span>/</span> Poster Showcase</div>
+          <h3 id="hbm-title">Cooling the HBM stack</h3>
+          <p>Our NUS team, <strong>Pacchetto</strong>, was one of the top teams invited to the Poster Showcase at the IEEE Electronics Packaging Technology Conference in Singapore. The international Student Innovation Challenge drew more than 60 teams and was open to undergraduates, master’s and PhD students.</p>
+          <h4>Two paths to the same cooler</h4>
+          <p>In our high-bandwidth memory (HBM) model, a wide thermal pad sits above 12 stacked DRAM dies. A smaller pad sits on a copper pillar beside the physical layer (PHY) circuitry. Both carry heat to the same water-cooled plate. Where should the more conductive pad go?</p>
+          <p>My four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We compared five combinations of thermal interface materials under a 30 W heat load and studied how the pads shared a 33 N clamping force.</p>
+          <h4>What changed when we swapped the pads</h4>
+          <p>Placing the more conductive pad on the memory stack and the softer pad on the pillar lowered peak temperatures on all 12 dies by <strong>3.31–4.19&nbsp;°C</strong> relative to baseline. The PHY hotspot rose by <strong>2.12&nbsp;°C</strong>.</p>
+          <p class="after-data">Swapping the pads cooled the PHY but made the hottest memory die warmer than baseline. Measuring only the memory temperature would have missed that trade-off.</p>
+          <p class="after-data">We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
+        </div>
+        <div class="visual">
+          <img src="art/hbm.svg" alt="" width="720" height="380">
+          <table class="peaks">
+            <caption>Simulated peak temperatures at 30 W · 3 of 5 configurations</caption>
+            <thead><tr><th scope="col">Configuration</th><th scope="col">DRAM</th><th scope="col">PHY</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Baseline</th><td>68.23 °C</td><td>63.46 °C</td></tr>
+              <tr><th scope="row">Conductive pad on pillar</th><td>71.78 °C</td><td>60.26 °C</td></tr>
+              <tr><th scope="row">Conductive pad on memory</th><td>64.92 °C</td><td>65.58 °C</td></tr>
+            </tbody>
+          </table>
+          <a class="report-link" href="reports/eptc-2026-hbm.pdf" download>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Download the HBM report <span class="mono">PDF</span>
           </a>
-          <div class="story" id="hbm-story">
-            <h4>EPTC 2026 Student Innovation Challenge</h4>
-            <p>Our NUS team, <strong>Pacchetto</strong>, was one of the top teams invited to the Poster Showcase at the IEEE Electronics Packaging Technology Conference in Singapore. The international challenge drew more than 60 teams and was open to undergraduates, master’s and PhD students.</p>
-            <h4>Two paths to the same cooler</h4>
-            <p>Our high-bandwidth memory (HBM) model has two heat paths. One runs through a wide pad above 12 stacked DRAM dies. The other runs through a smaller pad on a copper pillar beside the physical layer (PHY) circuitry. Both paths lead to the same water-cooled plate. Where should the more conductive pad go?</p>
-            <p>My four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We compared five combinations of thermal interface materials under a 30 W heat load and studied how the pads shared a 33 N clamping force.</p>
-            <h4>What changed when we swapped the pads</h4>
-            <p>Pairing the more conductive pad on the memory stack with a softer pad on the pillar lowered peak temperatures on all 12 dies by <strong>3.31–4.19 °C</strong> relative to baseline. The PHY hotspot rose by <strong>2.12 °C</strong>.</p>
-            <table class="peaks">
-              <caption>Simulated peak temperatures at 30 W · 3 of 5 configurations</caption>
-              <thead><tr><th scope="col">Configuration</th><th scope="col">DRAM</th><th scope="col">PHY</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Baseline</th><td>68.23 °C</td><td>63.46 °C</td></tr>
-                <tr><th scope="row">Conductive pad on pillar</th><td>71.78 °C</td><td>60.26 °C</td></tr>
-                <tr><th scope="row">Conductive pad on memory</th><td>64.92 °C</td><td>65.58 °C</td></tr>
-              </tbody>
-            </table>
-            <p>Swapping the pads cooled the PHY but made the hottest memory die warmer than baseline. Measuring only the memory temperature would have missed that trade-off.</p>
-            <p>We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
-          </div>
-        </article>
-        <article class="card" id="solar">
-          <a href="#solar-story" class="open">
-            <div class="picture art"><img src="art/solar.svg" alt="" width="720" height="380" loading="lazy"></div>
-            <div class="meta mono">Power systems <span>/</span> Solar</div>
-            <h3>Solar lighting for Crane Flat <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
-            <p>A 12 V lighting design for a Yosemite campsite, with separate controls for paths and bathrooms.</p>
-          </a>
-          <div class="story" id="solar-story">
-            <h4>NUS design project · 2026</h4>
-            <p>At a campsite, a path needs to stay visible after dark. A bathroom only needs light when someone is using it. Our team used that distinction to plan a solar lighting system for Crane Flat in Yosemite.</p>
-            <h4>Designing for a night on battery power</h4>
-            <p>Eight 2 W path lights draw <strong>16 W at full brightness</strong>. We specified three brightness settings and a light sensor so we could reduce overnight consumption while keeping the path illuminated.</p>
-            <p>The four bathroom lights use motion sensors. Both circuits run on a 12 V supply, with a 12.8 V, 100 Ah lithium iron phosphate battery for storage.</p>
-          </div>
-        </article>
-      </div>
+        </div>
+      </article>
+
+      <article class="project" id="solar" aria-labelledby="solar-title">
+        <div class="visual">
+          <img src="art/solar.svg" alt="" width="720" height="380" loading="lazy">
+        </div>
+        <div class="story" id="solar-story">
+          <div class="meta mono">NUS design project <span>/</span> 2026</div>
+          <h3 id="solar-title">Solar lighting for Crane Flat</h3>
+          <p>At a campsite, a path needs to stay visible after dark. A bathroom only needs light when someone is using it. Our team used that distinction to plan a solar lighting system for Crane Flat in Yosemite.</p>
+          <h4>Designing for a night on battery power</h4>
+          <p>Eight 2 W path lights draw <strong>16 W at full brightness</strong>. We specified three brightness settings and a light sensor so we could reduce overnight consumption while keeping the path illuminated.</p>
+          <p>The four bathroom lights use motion sensors. Both circuits run on a 12 V supply, with a 12.8 V, 100 Ah lithium iron phosphate battery for storage.</p>
+        </div>
+      </article>
     </section>
 
     <section id="experience" class="wrap block split" aria-labelledby="experience-title">
@@ -95,37 +93,33 @@
           <p>I built a tool to turn school documents into trainer schedules and payroll records for more than 3,000 Code for Fun sessions a year. I used the Gemini API to extract the details and fuzzy matching to reconcile different spellings of trainers’ names.</p>
           <p>I also built an automated check for classes without a trainer and helped develop the portal where trainers view their schedules.</p>
         </article>
-        <article id="munters">
-          <div class="row"><h3>Temasek-NUS Investment Challenge</h3><span class="mono">Aug 2026</span></div>
-          <p>For a stock pitch on Munters, I used patent filings, construction spending and hiring data to assess demand for data centre cooling systems.</p>
-          <a class="open read" href="#munters-story">Valuing Munters <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-          <div class="story" id="munters-story">
-            <div class="meta mono">Equity research</div>
-            <div class="picture"><img src="art/munters.svg" alt="" width="720" height="380" loading="lazy"></div>
-            <h4>Temasek-NUS Investment Challenge · August 2026</h4>
-            <p>For a stock pitch on the Swedish cooling supplier Munters, I wanted to understand what would happen once the company had filled its order backlog. My thesis was that repeat orders could sustain growth in its data centre business beyond 2027.</p>
-            <p>I compared patent filings with US construction spending and procurement job postings at Google and Microsoft. Each offered a different clue about which cooling systems customers might buy next.</p>
-            <h4>Testing the valuation</h4>
-            <p>I built an 11-tab Excel model linking segment forecasts, debt and free cash flow. I valued each division separately, then cross-checked the result with a discounted cash flow model.</p>
-            <p>In <strong>300,000 Monte Carlo trials</strong>, I varied the data centre division’s margin and exit multiple. With all other inputs fixed, the middle 90% of estimates fell between SEK 277 and SEK 374 per share. That range reflects just those two assumptions in the competition model.</p>
-          </div>
-        </article>
       </div>
+    </section>
+
+    <section class="wrap block projects" id="other-projects" aria-labelledby="other-title">
+      <h2 id="other-title">Other Projects</h2>
+      <article class="project" id="munters" aria-labelledby="munters-title">
+        <div class="visual">
+          <img src="art/munters.svg" alt="" width="720" height="380" loading="lazy">
+        </div>
+        <div class="story" id="munters-story">
+          <div class="meta mono">Equity research <span>/</span> August 2026</div>
+          <h3 id="munters-title">Temasek-NUS Investment Challenge</h3>
+          <p>For a stock pitch on the Swedish cooling supplier Munters, I wanted to understand what would happen once the company had filled its order backlog. My thesis was that repeat orders could sustain growth in its data centre business beyond 2027.</p>
+          <p>I compared patent filings with US construction spending and procurement job postings at Google and Microsoft. Each offered a different clue about which cooling systems customers might buy next.</p>
+          <h4>Testing the valuation</h4>
+          <p>I built an 11-tab Excel model linking segment forecasts, debt and free cash flow. I valued each division separately, then cross-checked the result with a discounted cash flow model.</p>
+          <p>In <strong>300,000 Monte Carlo trials</strong>, I varied the data centre division’s margin and exit multiple. With all other inputs fixed, the middle 90% of estimates fell between SEK 277 and SEK 374 per share. That range reflects just those two assumptions in the competition model.</p>
+        </div>
+      </article>
     </section>
   </main>
   <footer class="wrap block" id="contact">
     <h2>Get in touch</h2>
     <div class="socials">
-      <a class="read" href="mailto:gabby@u.nus.edu">gabby@u.nus.edu <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="read" href="mailto:gabby@u.nus.edu">gabby@u.nus.edu</a>
     </div>
     <div class="bottom"><span>© Gabriel Neo</span><a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
   </footer>
-  <dialog aria-labelledby="story-title">
-    <div class="sheet">
-      <div class="row"><div class="meta mono"></div><button class="cancel" aria-label="Close project"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
-      <h2 id="story-title"></h2>
-      <div class="picture"></div><div class="copy"></div>
-    </div>
-  </dialog>
 </body>
 </html>
