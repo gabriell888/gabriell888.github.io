@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Neo — Electrical Engineering</title>
-  <meta name="description" content="Gabriel Neo is an electrical engineering student at NUS in Singapore. His projects cover thermal modelling of stacked memory and solar-powered lighting.">
+  <meta name="description" content="Gabriel Neo is an electrical engineering student at NUS in Singapore. His work on cooling high-bandwidth memory was selected for the IEEE EPTC 2026 Poster Showcase.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://gabriell888.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=engineering">
+  <link rel="stylesheet" href="style.css?v=eptc26">
   <script src="main.js?v=engineering" defer></script>
 </head>
 <body id="top">
@@ -43,17 +43,29 @@
         <article class="card" id="hbm">
           <a href="#hbm-story" class="open">
             <div class="picture art"><img src="art/hbm.svg" alt="" width="720" height="380"></div>
-            <div class="meta mono">Thermal modelling <span>/</span> Ansys</div>
-            <h3>Cooling stacked memory <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
-            <p>We compared five ways to distribute thermal interface materials across a 12-die memory package.</p>
+            <div class="meta mono">EPTC 2026 <span>/</span> Poster&nbsp;Showcase</div>
+            <h3>Cooling the HBM stack <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <p>Our NUS team earned a poster invitation in a field of 60+ teams worldwide. The challenge was open to undergraduates, master’s and PhD students.</p>
           </a>
           <div class="story" id="hbm-story">
-            <h4>EPTC Student Innovation Challenge · 2026</h4>
-            <p>High-bandwidth memory (HBM) stacks DRAM dies on top of each other. Heat from the lower dies has to travel through the layers above. The nearby physical layer interface, or PHY, has a separate path to the same cooler.</p>
-            <p>Four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We represented a 12-die package as 45 solid regions and compared five ways of distributing thermal interface materials under a 30 W heat load.</p>
-            <h4>What the simulation showed</h4>
-            <p>One configuration lowered peak temperatures across the 12 dies by <strong>3.31–4.19 °C</strong> relative to our baseline, but raised the PHY hotspot by <strong>2.12 °C</strong>. Looking at the memory alone would have missed that cost.</p>
-            <p>We also tested how sensitive the result was to mesh refinement and thermal contact conductance. These are simulation results. A physical prototype would be needed to confirm them.</p>
+            <h4>EPTC 2026 Student Innovation Challenge</h4>
+            <p>Our NUS team, <strong>Pacchetto</strong>, was one of the top teams invited to the Poster Showcase at the IEEE Electronics Packaging Technology Conference in Singapore. The international challenge drew more than 60 teams and was open to undergraduates, master’s and PhD students.</p>
+            <h4>Two paths to the same cooler</h4>
+            <p>Our high-bandwidth memory (HBM) model has two heat paths. One runs through a wide pad above 12 stacked DRAM dies. The other runs through a smaller pad on a copper pillar beside the physical layer (PHY) circuitry. Both paths lead to the same water-cooled plate. Where should the more conductive pad go?</p>
+            <p>My four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We compared five combinations of thermal interface materials under a 30 W heat load and studied how the pads shared a 33 N clamping force.</p>
+            <h4>What changed when we swapped the pads</h4>
+            <p>Pairing the more conductive pad on the memory stack with a softer pad on the pillar lowered peak temperatures on all 12 dies by <strong>3.31–4.19 °C</strong> relative to baseline. The PHY hotspot rose by <strong>2.12 °C</strong>.</p>
+            <table class="peaks">
+              <caption>Simulated peak temperatures at 30 W · 3 of 5 configurations</caption>
+              <thead><tr><th scope="col">Configuration</th><th scope="col">DRAM</th><th scope="col">PHY</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Baseline</th><td>68.23 °C</td><td>63.46 °C</td></tr>
+                <tr><th scope="row">Conductive pad on pillar</th><td>71.78 °C</td><td>60.26 °C</td></tr>
+                <tr><th scope="row">Conductive pad on memory</th><td>64.92 °C</td><td>65.58 °C</td></tr>
+              </tbody>
+            </table>
+            <p>Swapping the pads cooled the PHY but made the hottest memory die warmer than baseline. Measuring only the memory temperature would have missed that trade-off.</p>
+            <p>We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
           </div>
         </article>
         <article class="card" id="solar">

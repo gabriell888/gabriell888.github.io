@@ -121,3 +121,15 @@ dialog::backdrop{background:#0a173465;backdrop-filter:blur(6px)}
   nav a,.read,.bottom a{display:inline-flex;align-items:center;min-height:44px}
   .nav-end{color:var(--blue)}
 }
+
+.peaks{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.peaks caption{caption-side:bottom;padding-top:9px;text-align:left;font-size:12px;color:var(--muted)}
+.peaks th,.peaks td{padding:10px;text-align:right;border-bottom:1px solid var(--rule)}
+.peaks th:first-child{text-align:left}
+.peaks thead{background:var(--tint)}
+.peaks tbody th{font-weight:530}
+.peaks td{white-space:nowrap}
+@media(max-width:480px){
+ .peaks{font-size:13px}
+ .peaks th,.peaks td{padding:9px 5px}
+}
