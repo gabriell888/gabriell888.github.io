@@ -16,9 +16,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #577fff;outline-offset:5p
 .icons{position:absolute;width:0;height:0}
 .icon{width:1.13em;height:1.13em;fill:none;stroke:currentColor;stroke-width:1.9;flex-shrink:0;transition:transform .22s}
 .wrap{width:min(1152px,87%);margin-inline:auto}
-.bar,.row,.shead,.bottom{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.bar,.row,.bottom{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .bar{height:88px}
-.where,nav,.nav-end,.read,.filters,.socials,.bottom a{display:inline-flex;align-items:center}
+.where,nav,.nav-end,.read,.socials,.bottom a{display:inline-flex;align-items:center}
 nav{gap:clamp(25px,3vw,46px);font-size:14px;font-weight:620}
 .nav-end{gap:9px;padding:9px 19px;border:1px solid #c8ced9;border-radius:30px}
 .nav-end .icon{font-size:13px}
@@ -29,22 +29,18 @@ nav a:hover,.read:hover,.bottom a:hover{color:var(--blue)}
 .where{gap:12px;color:#4a556a}
 .where span[aria-hidden],.meta span{color:#a4abba}
 .point{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #edf2ff;margin-left:4px}
-.bio .read,.copy .read{color:var(--blue)}
+.jobs .read{display:inline-flex;color:var(--blue);margin-top:12px}
 strong{color:var(--ink);font-weight:680}
 .read{font-size:15px;font-weight:665;gap:9px}
 .read:hover .icon,.nav-end:hover .icon,.card a.open:hover h3 .icon{transform:translate(2px,-2px)}
 .block{padding:64px 0 76px;border-top:1px solid var(--rule)}
 #work{padding-top:42px}
-.shead{margin-bottom:32px}
+#projects-heading{margin-bottom:32px}
 h1,h2{font-size:clamp(32px,3.1vw,42px);line-height:1.22;letter-spacing:-.049em;font-weight:650}
-.filters{gap:4px}
-.filters button{font-weight:620;font-size:14px;line-height:1.4;color:var(--copy);padding:9px 18px;border-radius:28px}
-.filters button:hover{background:var(--tint);color:var(--ink)}
-.filters button[aria-pressed=true]{color:#fff;background:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 32px}
-.open{display:block;border-radius:16px}
+.card .open{display:block;border-radius:16px}
 .art{overflow:hidden;border-radius:16px;background:var(--tint)}
-.art img,.picture img{width:100%;height:auto;display:block}
+.picture img{width:100%;height:auto;display:block}
 .art img{transition:transform .45s cubic-bezier(.2,.7,.35,1)}
 .meta{font-size:11.5px;letter-spacing:.085em;margin:22px 0 8px;color:var(--blue)}
 .meta span{margin:0 6px}
@@ -59,7 +55,8 @@ h3{font-size:clamp(22px,2vw,27px);font-weight:660;letter-spacing:-.042em;line-he
 .jobs h4{margin-top:4px;font-weight:570;color:var(--blue)}
 .jobs p{max-width:70ch;margin-top:15px}
 .jobs .mono{white-space:nowrap;letter-spacing:.025em}
-.bio p{font-size:18px;letter-spacing:-.018em;margin:0 0 18px}
+.bio p{font-size:18px;letter-spacing:-.018em;margin:0}
+.bio p+p{margin-top:18px}
 footer.block{padding-bottom:30px}
 .socials{gap:32px;margin:22px 0 64px}
 .socials .read{font-size:17px}
@@ -79,7 +76,6 @@ dialog::backdrop{background:#0a173465;backdrop-filter:blur(6px)}
 .sheet h2{margin:0 0 20px}
 .picture{border-radius:14px;overflow:hidden}
 .copy h4,.story h4{margin-top:24px;font-size:19px;letter-spacing:-.035em;line-height:1.45}
-.copy .read{margin-top:22px}
 @media(max-width:1000px){
  .wrap{width:89%}
  .split{grid-template-columns:29% 1fr}
@@ -88,9 +84,8 @@ dialog::backdrop{background:#0a173465;backdrop-filter:blur(6px)}
 @media(max-width:780px){
  .wrap{width:88%}.bar{height:75px}
  nav{gap:20px;font-size:13px}.nav-end{gap:6px;padding:7px 13px}
- .shead{align-items:start;flex-direction:column;gap:18px;margin-bottom:24px}
+ #projects-heading{margin-bottom:24px}
  .block,#work{padding:42px 0 50px}
- .filters button{font-size:13px;padding:8px 16px}
  .split{grid-template-columns:1fr;gap:28px}
  .cards{gap:34px 20px}
  .card h3{font-size:22px}.card p{font-size:15px}
@@ -113,6 +108,7 @@ dialog::backdrop{background:#0a173465;backdrop-filter:blur(6px)}
  #work{padding-top:34px}
 }
 @media(max-width:375px){
+ #projects-heading{font-size:clamp(26px,8vw,30px)}
  .wrap{width:90%}nav{font-size:13px;gap:9px}
  .read{font-size:13px}
  .sheet{padding-inline:16px}
@@ -124,5 +120,4 @@ dialog::backdrop{background:#0a173465;backdrop-filter:blur(6px)}
 @media(max-width:620px){
   nav a,.read,.bottom a{display:inline-flex;align-items:center;min-height:44px}
   .nav-end{color:var(--blue)}
-  .filters button{min-height:40px}
 }

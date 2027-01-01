@@ -8,33 +8,25 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 15000);
 
-const cards = [...document.querySelectorAll('.card')];
-const filters = document.querySelector('.filters');
-filters.hidden = false;
-filters.addEventListener('click', e => {
-  const selected = e.target.closest('button');
-  if (!selected) return;
-  const kind = selected.dataset.filter;
-  for (const button of filters.children) button.setAttribute('aria-pressed', button === selected);
-  for (const card of cards) card.hidden = kind !== 'all' && card.dataset.kind !== kind;
-});
-
 // Keep the full articles in the page when native dialogs aren't available.
 const dialog = document.querySelector('dialog');
 if (typeof dialog.showModal === 'function') {
   document.documentElement.classList.add('js');
-  for (const card of cards) {
-    const trigger = card.querySelector('.open');
+  for (const trigger of document.querySelectorAll('.open')) {
+    const card = trigger.closest('article');
+    const title = (trigger.querySelector('h3') || trigger).textContent.trim();
     trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-label', 'Read about ' + card.querySelector('h3').textContent.trim());
+    trigger.setAttribute('aria-label', 'Read about ' + title);
     trigger.addEventListener('click', e => {
       e.preventDefault();
       dialog.querySelector('.meta').replaceChildren(...card.querySelector('.meta').cloneNode(true).childNodes);
-      dialog.querySelector('h2').textContent = card.querySelector('h3').textContent.trim();
+      dialog.querySelector('h2').textContent = title;
       const art = card.querySelector('img').cloneNode(true);
       art.loading = 'eager';
       dialog.querySelector('.picture').replaceChildren(art);
-      dialog.querySelector('.copy').replaceChildren(...card.querySelector('.story').cloneNode(true).childNodes);
+      const story = card.querySelector('.story').cloneNode(true);
+      story.querySelectorAll('.picture, .meta').forEach(el => el.remove());
+      dialog.querySelector('.copy').replaceChildren(...story.childNodes);
       document.documentElement.classList.add('reading');
       dialog.showModal();
       dialog.scrollTop = 0;
