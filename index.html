@@ -88,7 +88,7 @@
         </header>
         <div class="story" id="solar-story">
           <p>Our team designed off-grid lighting for Crane Flat Campground in Yosemite. We wanted campers to see the paths to the bathrooms at night while keeping light out of nearby tents.</p>
-          <p>The lab brief called for a scaled-down prototype with an Arduino and a DC-DC converter. For the full-scale design, we chose an ESP32-C3, a 12&nbsp;V buck-boost converter for the LEDs and a 5&nbsp;V buck converter for the control electronics.</p>
+          <p>We built a scaled-down prototype with an Arduino and a DC-DC converter. For the proposed full-scale system, we specified an ESP32-C3, a 12&nbsp;V buck-boost converter for the LEDs and a 5&nbsp;V buck converter for the control electronics.</p>
           <h4>How much light does a path need?</h4>
           <p>We modelled two 10-metre paths with four staggered LEDs each. At a 20% duty cycle, our model predicted <strong>3.24&nbsp;lux</strong> on average with no ambient light. That exceeded our 2&nbsp;lux target, so we capped the duty cycle at 20%.</p>
           <p>As daylight increases, the controller uses pulse-width modulation (PWM) to dim the path lights, switching them off at 20&nbsp;lux. Motion sensors switch the four bathroom lights on when someone enters and off 10 minutes after the last movement.</p>
