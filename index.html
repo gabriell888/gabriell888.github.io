@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://gabriell888.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=scroll1">
+  <link rel="stylesheet" href="style.css?v=poster">
   <script src="main.js?v=scroll1" defer></script>
 </head>
 <body id="top">
@@ -52,7 +52,11 @@
           <p class="after-data">We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
         </div>
         <div class="visual">
-          <img src="art/hbm.svg" alt="" width="720" height="380">
+          <img src="art/eptc-poster.webp" alt="Three members of Team Pacchetto beside their HBM cooling poster at EPTC 2026" width="1536" height="2048">
+          <a class="report-link" href="reports/eptc-2026-hbm.pdf" download>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Download the full report
+          </a>
           <table class="peaks">
             <caption>Simulated peak temperatures at 30 W · 3 of 5 configurations</caption>
             <thead><tr><th scope="col">Configuration</th><th scope="col">DRAM</th><th scope="col">PHY</th></tr></thead>
@@ -62,20 +66,15 @@
               <tr><th scope="row">Conductive pad on memory</th><td>64.92 °C</td><td>65.58 °C</td></tr>
             </tbody>
           </table>
-          <a class="report-link" href="reports/eptc-2026-hbm.pdf" download>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-            Download the HBM report <span class="mono">PDF</span>
-          </a>
         </div>
       </article>
 
-      <article class="project" id="solar" aria-labelledby="solar-title">
-        <div class="visual">
-          <img src="art/solar.svg" alt="" width="720" height="380" loading="lazy">
-        </div>
-        <div class="story" id="solar-story">
+      <article class="project text-project" id="solar" aria-labelledby="solar-title">
+        <header>
           <div class="meta mono">NUS design project <span>/</span> 2026</div>
           <h3 id="solar-title">Solar lighting for Crane Flat</h3>
+        </header>
+        <div class="story" id="solar-story">
           <p>At a campsite, a path needs to stay visible after dark. A bathroom only needs light when someone is using it. Our team used that distinction to plan a solar lighting system for Crane Flat in Yosemite.</p>
           <h4>Designing for a night on battery power</h4>
           <p>Eight 2 W path lights draw <strong>16 W at full brightness</strong>. We specified three brightness settings and a light sensor so we could reduce overnight consumption while keeping the path illuminated.</p>
@@ -98,13 +97,12 @@
 
     <section class="wrap block projects" id="other-projects" aria-labelledby="other-title">
       <h2 id="other-title">Other Projects</h2>
-      <article class="project" id="munters" aria-labelledby="munters-title">
-        <div class="visual">
-          <img src="art/munters.svg" alt="" width="720" height="380" loading="lazy">
-        </div>
-        <div class="story" id="munters-story">
+      <article class="project text-project" id="munters" aria-labelledby="munters-title">
+        <header>
           <div class="meta mono">Equity research <span>/</span> August 2026</div>
           <h3 id="munters-title">Temasek-NUS Investment Challenge</h3>
+        </header>
+        <div class="story" id="munters-story">
           <p>For a stock pitch on the Swedish cooling supplier Munters, I wanted to understand what would happen once the company had filled its order backlog. My thesis was that repeat orders could sustain growth in its data centre business beyond 2027.</p>
           <p>I compared patent filings with US construction spending and procurement job postings at Google and Microsoft. Each offered a different clue about which cooling systems customers might buy next.</p>
           <h4>Testing the valuation</h4>
