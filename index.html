@@ -9,8 +9,8 @@
   <link rel="canonical" href="https://gabriell888.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=poster">
-  <script src="main.js?v=scroll1" defer></script>
+  <script src="main.js?v=theme"></script>
+  <link rel="stylesheet" href="style.css?v=theme">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,10 @@
       <a href="#experience">Experience</a>
       <a class="nav-long" href="#other-projects">Other Projects</a>
       <a class="nav-end" href="#contact">Contact</a>
+      <button class="theme-switch" type="button" hidden aria-label="Switch to dark mode">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
     </nav>
   </header>
   <main id="main">
@@ -39,26 +43,28 @@
     <section id="work" class="wrap block projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Engineering Projects</h2>
       <article class="project" id="hbm" aria-labelledby="hbm-title">
+        <header>
+          <div class="meta mono">IEEE <span>/</span> Poster Showcase</div>
+          <h3 id="hbm-title">EPTC 2026 Student Innovation Challenge</h3>
+          <p class="challenge">Thermal Interface Material Optimization for Advanced Electronics Packaging and Reliability</p>
+        </header>
         <div class="story" id="hbm-story">
-          <div class="meta mono">EPTC 2026 <span>/</span> Poster Showcase</div>
-          <h3 id="hbm-title">Cooling the HBM stack</h3>
-          <p>Our NUS team, <strong>Pacchetto</strong>, was one of the top teams invited to the Poster Showcase at the IEEE Electronics Packaging Technology Conference in Singapore. The international Student Innovation Challenge drew more than 60 teams and was open to undergraduates, master’s and PhD students.</p>
-          <h4>Two paths to the same cooler</h4>
+          <p>Our NUS team, <strong>Pacchetto</strong>, was one of the top teams invited to present a poster at the 28th Electronics Packaging Technology Conference (EPTC) in Singapore. The international competition drew more than 60 teams and was open to undergraduates, master’s students and PhD students.</p>
+        </div>
+        <div class="story" id="hbm-model">
+          <h4>Modelling heat flow in a 12-die HBM stack</h4>
           <p>In our high-bandwidth memory (HBM) model, a wide thermal pad sits above 12 stacked DRAM dies. A smaller pad sits on a copper pillar beside the physical layer (PHY) circuitry. Both carry heat to the same water-cooled plate. Where should the more conductive pad go?</p>
-          <p>My four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We compared five combinations of thermal interface materials under a 30 W heat load and studied how the pads shared a 33 N clamping force.</p>
+          <p>My four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We compared five combinations of thermal interface materials under a 30&nbsp;W heat load and studied how the pads shared a 33&nbsp;N clamping force.</p>
+        </div>
+        <figure>
+          <img src="art/eptc-poster.webp" alt="Three members of Team Pacchetto standing beside their high-bandwidth memory poster" width="1536" height="2048">
+          <figcaption>Team Pacchetto at the EPTC 2026 Poster Showcase in Singapore, December 2026.</figcaption>
+        </figure>
+        <div class="story" id="hbm-results">
           <h4>What changed when we swapped the pads</h4>
           <p>Placing the more conductive pad on the memory stack and the softer pad on the pillar lowered peak temperatures on all 12 dies by <strong>3.31–4.19&nbsp;°C</strong> relative to baseline. The PHY hotspot rose by <strong>2.12&nbsp;°C</strong>.</p>
-          <p class="after-data">Swapping the pads cooled the PHY but made the hottest memory die warmer than baseline. Measuring only the memory temperature would have missed that trade-off.</p>
-          <p class="after-data">We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
-        </div>
-        <div class="visual">
-          <img src="art/eptc-poster.webp" alt="Three members of Team Pacchetto beside their HBM cooling poster at EPTC 2026" width="1536" height="2048">
-          <a class="report-link" href="reports/eptc-2026-hbm.pdf" download>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-            Download the full report
-          </a>
           <table class="peaks">
-            <caption>Simulated peak temperatures at 30 W · 3 of 5 configurations</caption>
+            <caption>Simulated peak temperatures at 30&nbsp;W · 3 of 5 configurations</caption>
             <thead><tr><th scope="col">Configuration</th><th scope="col">DRAM</th><th scope="col">PHY</th></tr></thead>
             <tbody>
               <tr><th scope="row">Baseline</th><td>68.23 °C</td><td>63.46 °C</td></tr>
@@ -66,10 +72,16 @@
               <tr><th scope="row">Conductive pad on memory</th><td>64.92 °C</td><td>65.58 °C</td></tr>
             </tbody>
           </table>
+          <p>Swapping the pads cooled the PHY but made the hottest memory die warmer than baseline. Measuring only the memory temperature would have missed that trade-off.</p>
+          <p>We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
+          <a class="report-link" href="reports/eptc-2026-hbm.pdf" download>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Download the full report
+          </a>
         </div>
       </article>
 
-      <article class="project text-project" id="solar" aria-labelledby="solar-title">
+      <article class="project" id="solar" aria-labelledby="solar-title">
         <header>
           <div class="meta mono">NUS design project <span>/</span> 2026</div>
           <h3 id="solar-title">Solar lighting for Crane Flat</h3>
@@ -97,7 +109,7 @@
 
     <section class="wrap block projects" id="other-projects" aria-labelledby="other-title">
       <h2 id="other-title">Other Projects</h2>
-      <article class="project text-project" id="munters" aria-labelledby="munters-title">
+      <article class="project" id="munters" aria-labelledby="munters-title">
         <header>
           <div class="meta mono">Equity research <span>/</span> August 2026</div>
           <h3 id="munters-title">Temasek-NUS Investment Challenge</h3>
