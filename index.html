@@ -36,7 +36,7 @@
     <section id="about" class="wrap block split" aria-labelledby="about-title">
       <h1 id="about-title">About me</h1>
       <div class="bio">
-        <p>I’m Gabriel Neo, an electrical engineering undergraduate at NUS. My main interest is semiconductor memory, from how a DRAM cell stores a single bit to how high-bandwidth memory keeps up with a GPU.</p>
+        <p>I’m Gabriel Neo, an electrical engineering undergraduate at NUS. I’m broadly interested in semiconductor technologies, especially memory. I like learning how the design of a memory chip affects how much data it can store, how quickly it can transfer that data and how much power it uses. Lately, I’ve been looking at how heat travels through the layers of DRAM in high-bandwidth memory.</p>
       </div>
     </section>
 
@@ -53,7 +53,7 @@
         </div>
         <div class="story" id="hbm-model">
           <h4>Modelling heat flow in a 12-die HBM stack</h4>
-          <p>In our high-bandwidth memory (HBM) model, a wide thermal pad sits above 12 stacked DRAM dies. A smaller pad sits on a copper pillar beside the physical layer (PHY) circuitry. Both carry heat to the same water-cooled plate. Where should the more conductive pad go?</p>
+          <p>In our high-bandwidth memory (HBM) model, a wide thermal pad sits above 12 stacked DRAM dies. A smaller pad sits on a copper pillar beside the physical layer (PHY) circuitry. Both carry heat to the same water-cooled plate. We tested how swapping the two pad materials affected temperatures in the memory stack and the PHY.</p>
           <p>My four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We compared five combinations of thermal interface materials under a 30&nbsp;W heat load and studied how the pads shared a 33&nbsp;N clamping force.</p>
         </div>
         <figure>
@@ -61,7 +61,7 @@
           <figcaption>Team Pacchetto at the EPTC 2026 Poster Showcase in Singapore, December 2026.</figcaption>
         </figure>
         <div class="story" id="hbm-results">
-          <h4>What changed when we swapped the pads</h4>
+          <h4>Cooling the memory stack raised the PHY temperature</h4>
           <p>Placing the more conductive pad on the memory stack and the softer pad on the pillar lowered peak temperatures on all 12 dies by <strong>3.31–4.19&nbsp;°C</strong> relative to baseline. The PHY hotspot rose by <strong>2.12&nbsp;°C</strong>.</p>
           <table class="peaks">
             <caption>Simulated peak temperatures at 30&nbsp;W · 3 of 5 configurations</caption>
@@ -100,7 +100,7 @@
           <figcaption id="prototype-caption">Short video of our working prototype</figcaption>
         </figure>
         <div class="story" id="solar-story">
-          <h4>How much light does a path need?</h4>
+          <h4>Path lighting and automatic dimming</h4>
           <p>We modelled two 10-metre paths with four staggered LEDs each. At a 20% duty cycle, our model predicted <strong>3.24&nbsp;lux</strong> on average with no ambient light. That exceeded our 2&nbsp;lux target, so we capped the duty cycle at 20%.</p>
           <p>As daylight increases, the controller uses pulse-width modulation (PWM) to dim the path lights, switching them off at 20&nbsp;lux. Motion sensors switch the four bathroom lights on when someone enters and off 10 minutes after the last movement.</p>
           <h4>Two days without sunlight</h4>
@@ -136,7 +136,7 @@
           <h3 id="munters-title">Temasek-NUS Investment Challenge</h3>
         </header>
         <div class="story" id="munters-story">
-          <p>My stock pitch focused on Munters, a Swedish supplier of data centre cooling equipment. Its data centre division had SEK&nbsp;19.2 billion in orders to fill. Could it keep growing after those orders shipped?</p>
+          <p>My stock pitch focused on Munters, a Swedish supplier of data centre cooling equipment. I examined whether its data centre division could sustain growth after filling SEK&nbsp;19.2 billion in existing orders.</p>
           <p>I compared six US contracts that Munters had won. Four covered a single type of equipment and one covered two. The sixth bundled chillers, air handlers and coolant distribution units with on-site commissioning. I argued that supplying more of the cooling system at each site could sustain sales growth beyond 2027.</p>
           <h4>From revenue to megawatts</h4>
           <p>I built a five-year Excel model and valued the data centre business separately from Munters’ other two divisions. To check whether my 2030 sales forecast was realistic, I worked out how much data centre capacity Munters would need to cool.</p>
