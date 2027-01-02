@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Neo — Electrical Engineering</title>
-  <meta name="description" content="Gabriel Neo is an electrical engineering undergraduate at NUS interested in semiconductor memory technologies. Explore his work on high-bandwidth memory, solar lighting and data centre cooling.">
+  <meta name="description" content="Gabriel Neo is a first-year electrical engineering undergraduate at NUS interested in semiconductor memory technologies. Explore his work on high-bandwidth memory, solar lighting and data centre cooling.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://gabriell888.github.io/">
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
   <script src="main.js?v=theme"></script>
-  <link rel="stylesheet" href="style.css?v=prototype">
+  <link rel="stylesheet" href="style.css?v=hbm-figures">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
     <section id="about" class="wrap block split" aria-labelledby="about-title">
       <h1 id="about-title">About me</h1>
       <div class="bio">
-        <p>I’m Gabriel Neo, an electrical engineering undergraduate at NUS. I’m broadly interested in semiconductor technologies, especially memory. I like learning how the design of a memory chip affects how much data it can store, how quickly it can transfer that data and how much power it uses. Lately, I’ve been looking at how heat travels through the layers of DRAM in high-bandwidth memory.</p>
+        <p>I’m Gabriel Neo, a 1st Year electrical engineering undergraduate at NUS. I’m broadly interested in semiconductor technologies, particularly memory devices and architectures. I enjoy learning how engineers increase memory density and bandwidth while keeping power consumption and heat under control. I recently modelled heat flow through a stack of DRAM dies in high-bandwidth memory. At NUS, I hope to explore memory design and fabrication in more depth.</p>
       </div>
     </section>
 
@@ -53,28 +53,37 @@
         </div>
         <div class="story" id="hbm-model">
           <h4>Modelling heat flow in a 12-die HBM stack</h4>
-          <p>In our high-bandwidth memory (HBM) model, a wide thermal pad sits above 12 stacked DRAM dies. A smaller pad sits on a copper pillar beside the physical layer (PHY) circuitry. Both carry heat to the same water-cooled plate. We tested how swapping the two pad materials affected temperatures in the memory stack and the PHY.</p>
-          <p>My four teammates and I built a 3D finite element model in Ansys Workbench and Mechanical. We compared five combinations of thermal interface materials under a 30&nbsp;W heat load and studied how the pads shared a 33&nbsp;N clamping force.</p>
+          <p>I led the development of our team’s 3D finite element model of a high-bandwidth memory (HBM) package in Ansys Workbench and Mechanical. I compared five thermal pad configurations under a 30&nbsp;W heat load, tracking the peak temperature of each memory die and the nearby physical layer (PHY) circuitry.</p>
+          <figure class="technical">
+            <img src="art/hbm-section.png" width="1980" height="767" alt="Package cross-section showing a wide thermal pad above 12 stacked DRAM dies and a narrow pad on a copper pillar above the PHY.">
+            <figcaption>Two paths carry heat to the same water-cooled plate. One goes through the pad above the memory stack (D), the other through the pad above the copper pillar (E).</figcaption>
+          </figure>
+          <p>We also studied how the size and stiffness of the two pads affected the way they shared a 33&nbsp;N clamping force.</p>
         </div>
-        <figure>
+        <figure class="team-photo">
           <img src="art/eptc-poster.webp" alt="Three members of Team Pacchetto standing beside their high-bandwidth memory poster" width="1536" height="2048">
           <figcaption>Team Pacchetto at the EPTC 2026 Poster Showcase in Singapore, December 2026.</figcaption>
         </figure>
         <div class="story" id="hbm-results">
-          <h4>Cooling the memory stack raised the PHY temperature</h4>
-          <p>Placing the more conductive pad on the memory stack and the softer pad on the pillar lowered peak temperatures on all 12 dies by <strong>3.31–4.19&nbsp;°C</strong> relative to baseline. The PHY hotspot rose by <strong>2.12&nbsp;°C</strong>.</p>
+          <h4>How pad placement affected the memory and the PHY</h4>
+          <p>With the more conductive pad on the memory stack and the softer pad on the pillar (C2b), peak temperatures on all 12 dies fell by <strong>3.31–4.19&nbsp;°C</strong> relative to the baseline (C1). The PHY hotspot rose by <strong>2.12&nbsp;°C</strong>. Putting the conductive pad on the pillar instead (C2a) cooled the PHY but left the memory hotter than the baseline.</p>
           <table class="peaks">
-            <caption>Simulated peak temperatures at 30&nbsp;W · 3 of 5 configurations</caption>
+            <caption>Simulated peak temperatures at 30&nbsp;W. The DRAM column shows the hottest of the 12 dies.</caption>
             <thead><tr><th scope="col">Configuration</th><th scope="col">DRAM</th><th scope="col">PHY</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Baseline</th><td>68.23 °C</td><td>63.46 °C</td></tr>
-              <tr><th scope="row">Conductive pad on pillar</th><td>71.78 °C</td><td>60.26 °C</td></tr>
-              <tr><th scope="row">Conductive pad on memory</th><td>64.92 °C</td><td>65.58 °C</td></tr>
+              <tr><th scope="row">C1 · Baseline</th><td>68.23 °C</td><td>63.46 °C</td></tr>
+              <tr><th scope="row">C2a · Conductive pad on pillar</th><td>71.78 °C</td><td>60.26 °C</td></tr>
+              <tr><th scope="row">C2b · Conductive pad on memory</th><td>64.92 °C</td><td>65.58 °C</td></tr>
+              <tr><th scope="row">C3_N · Soft, isotropic memory pad</th><td>68.79 °C</td><td>63.19 °C</td></tr>
+              <tr><th scope="row">C4_N · Anisotropic memory pad</th><td>60.08 °C</td><td>58.46 °C</td></tr>
             </tbody>
           </table>
-          <p>Swapping the pads cooled the PHY but made the hottest memory die warmer than baseline. Measuring only the memory temperature would have missed that trade-off.</p>
-          <p>We refined the mesh and varied the thermal contact conductance to check how sensitive the results were to our assumptions. The predictions still need testing on a physical package.</p>
-          <a class="report-link" href="reports/eptc-2026-hbm.pdf" download>
+          <figure class="technical">
+            <img src="art/hbm-die-temperatures.png" width="1770" height="900" loading="lazy" alt="Heatmap of peak temperatures in degrees Celsius. In all five simulations, DRAM_01 at the base was the hottest die and DRAM_12 at the top was the coolest.">
+            <figcaption>Peak temperature by die. The bottom die (DRAM_01) sits furthest from the cold plate and ran hottest in all five simulations.</figcaption>
+          </figure>
+          <p>The lowest temperatures came from a hypothetical pad that conducts heat more readily through its thickness than along its surface (C4_N). We checked how mesh refinement and thermal contact conductance affected our results. The predictions still need testing on a physical package.</p>
+          <a class="report-link" href="reports/eptc-2026-hbm.pdf" download aria-label="Download the full report for the EPTC Student Innovation Challenge (PDF)">
             <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
             Download the full report
           </a>
@@ -88,7 +97,7 @@
         </header>
         <div class="story" id="solar-intro">
           <p>Our team designed off-grid lighting for Crane Flat Campground in Yosemite. We wanted campers to see the paths to the bathrooms at night while keeping light out of nearby tents.</p>
-          <p>We built a scaled-down prototype with an Arduino and a DC-DC converter. For the proposed full-scale system, we specified an ESP32-C3, a 12&nbsp;V buck-boost converter for the LEDs and a 5&nbsp;V buck converter for the control electronics.</p>
+          <p>I helped my teammates build a scaled-down prototype with an Arduino and a DC-DC converter. We tested the light sensor with a phone torch. The path lights switched off when we shone the torch on the sensor and came back on when we moved it away.</p>
         </div>
         <figure id="solar-prototype">
           <video controls muted playsinline preload="none" width="1280" height="720"
@@ -100,10 +109,11 @@
           <figcaption id="prototype-caption">Short video of our working prototype</figcaption>
         </figure>
         <div class="story" id="solar-story">
-          <h4>Path lighting and automatic dimming</h4>
+          <h4>Full-scale design and automatic dimming</h4>
+          <p>For the proposed installation, we specified an ESP32-C3, a 12&nbsp;V buck-boost converter for the LEDs and a 5&nbsp;V buck converter for the control electronics.</p>
           <p>We modelled two 10-metre paths with four staggered LEDs each. At a 20% duty cycle, our model predicted <strong>3.24&nbsp;lux</strong> on average with no ambient light. That exceeded our 2&nbsp;lux target, so we capped the duty cycle at 20%.</p>
           <p>As daylight increases, the controller uses pulse-width modulation (PWM) to dim the path lights, switching them off at 20&nbsp;lux. Motion sensors switch the four bathroom lights on when someone enters and off 10 minutes after the last movement.</p>
-          <h4>Two days without sunlight</h4>
+          <h4>Battery life without sunlight</h4>
           <p>We sized the batteries as if the sensors saved no energy. Running the path lights at full power for 12 hours and the bathroom lights for 24 hours would draw <strong>791&nbsp;Wh per day</strong>, including control electronics and conversion losses.</p>
           <p>We selected two 150&nbsp;W panels and a pair of 12.8&nbsp;V, 100&nbsp;Ah lithium iron phosphate batteries connected in parallel. At 80% depth of discharge, the bank would supply 2,048&nbsp;Wh, enough for an estimated <strong>2.59 days</strong> without charging.</p>
           <a class="report-link" href="reports/solar-pv-smart-lighting-system.pdf" download aria-label="Download the full report for the Solar PV Smart Lighting System (PDF)">
